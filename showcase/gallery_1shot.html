@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>thaicue — GIF Showcase (3 Sizes + 3 Positions + 12 Styles)</title>
+<style>
+  :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#f8fafc; --muted:#94a3b8; --accent:#facc15; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px; background:var(--bg); color:var(--text); font-family:'Anuphan','Kanit','Tahoma',sans-serif; }
+  .wrap { max-width:1400px; margin:0 auto; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:20px; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; background:var(--card); border:1px solid var(--border); padding:10px 14px; border-radius:10px; }
+  select { background:#020617; color:var(--text); border:1px solid #334155; border-radius:6px; padding:6px 10px; font-family:inherit; }
+  .hero-compare { display:grid; grid-template-columns:repeat(auto-fit, minmax(460px, 1fr)); gap:18px; margin-bottom:26px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:10px; }
+  .head { display:flex; align-items:center; gap:10px; }
+  .badge { background:var(--accent); color:#0b1120; font-weight:800; font-size:12px; padding:4px 8px; border-radius:6px; }
+  h1 { margin:0; font-size:22px; } h3 { margin:0; font-size:15px; }
+  .sub, .meta { color:var(--muted); font-size:12px; }
+  img.gif-hero { width:100%; border-radius:10px; border:1px solid var(--border); display:block; }
+  img.gif-preview { width:100%; max-height:360px; object-fit:contain; border-radius:10px; background:#020617; }
+  video { width:100%; max-height:360px; border-radius:10px; background:#000; margin-top:8px; }
+  summary { cursor:pointer; font-size:12px; color:#93c5fd; }
+  code { background:#1e293b; padding:2px 6px; border-radius:4px; color:#93c5fd; }
+  pre.cmd { margin:0; background:#020617; border:1px solid var(--border); border-radius:8px; padding:8px; font-size:11px; color:#e2e8f0; white-space:pre-wrap; word-break:break-all; }
+  button { border:0; border-radius:8px; background:var(--accent); color:#0b1120; font-weight:700; padding:8px 12px; cursor:pointer; font-family:inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>thaicue — เทียบ 3 ขนาด + 3 ตำแหน่ง (Side-by-Side) + GIF เคลื่อนไหวครบ 12 สไตล์</h1>
+      <div class="sub">ปรับระยะเด้งและขอบตัวอักษรอัตโนมัติตามขนาด • เห็นภาพเคลื่อนไหวทันทีจาก GIF และกด Copy คำสั่งไปใช้ได้เลย</div>
+    </div>
+    <div class="controls">
+      <label>ขนาด:
+        <select id="selSize">
+          <option value="normal">normal (ปกติ 1.0x)</option>
+          <option value="large" selected>large (ใหญ่ 1.22x)</option>
+          <option value="xlarge">xlarge (พิเศษ 1.45x)</option>
+        </select>
+      </label>
+      <label>ตำแหน่ง:
+        <select id="selPos">
+          <option value="lower-safe" selected>lower-safe (พ้น UI ล่าง)</option>
+          <option value="center">center (กลางจอ)</option>
+          <option value="upper-mid">upper-mid (ค่อนบน)</option>
+          <option value="top">top (บนสุด)</option>
+          <option value="bottom">bottom (ล่างสุดแนวนอน)</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <section class="hero-compare">
+    <div class="card">
+      <h3>📏 เทียบ 3 ขนาดพร้อมกันในคลิปเดียว (ปกติ / ใหญ่ / พิเศษ)</h3>
+      <img class="gif-hero" src="preview_3sizes.gif" alt="3 sizes animated comparison" />
+      <details>
+        <summary>เปิดดูคลิป MP4 เต็มความชัดพร้อมเสียง (side_by_side_3sizes.mp4)</summary>
+        <video controls loop preload="none" playsinline src="side_by_side_3sizes.mp4"></video>
+      </details>
+      <pre class="cmd">python "d:\Vproject\VidFac\skill\thaicue\scripts\thaicue.py" build clip.mp4 --preset pop-word --size normal|large|xlarge --burn -o out</pre>
+    </div>
+    <div class="card">
+      <h3>📍 เทียบ 3 ตำแหน่งพร้อมกัน + กรอบแดงโซน UI โซเชียล (lower-safe / center / upper-mid)</h3>
+      <img class="gif-hero" src="preview_3positions.gif" alt="3 positions animated comparison" />
+      <details>
+        <summary>เปิดดูคลิป MP4 เต็มความชัดพร้อมเสียง (side_by_side_3positions.mp4)</summary>
+        <video controls loop preload="none" playsinline src="side_by_side_3positions.mp4"></video>
+      </details>
+      <pre class="cmd">python "d:\Vproject\VidFac\skill\thaicue\scripts\thaicue.py" build clip.mp4 --preset pop-word --position lower-safe|center|upper-mid --burn -o out</pre>
+    </div>
+  </section>
+
+  <section class="grid">
+    
+        <div class="card" data-preset="pop-word" data-extra=" --emoji">
+          <div class="head"><span class="badge">01</span><div><h3>pop-word</h3><div class="sub">ซับเด้งทีละคำ (Hormozi Pop-Word)</div></div></div>
+          <img class="gif-preview" src="styles/pop-word/preview.pop-word.gif" alt="pop-word animated preview" loading="lazy" />
+          <details>
+            <summary>เปิดดูวิดีโอพร้อมเสียง (5.5 วิ)</summary>
+            <video controls loop preload="none" playsinline src="styles/pop-word/shot_5s.pop-word.mp4"></video>
+          </details>
+          <div class="meta">Font: <code>Anuphan</code> • Mode: <code>pop_word</code></div>
+          <pre class="cmd"></pre>
+          <button class="copy-btn">Copy คำสั่งใช้งาน</button>
+        </div>
+        <div class="card" data-preset="karaoke-pill" data-extra="">
+          <div class="head"><span class="badge">02</span><div><h3>karaoke-pill</h3><div class="sub">คาราโอเกะไฮไลต์คำ (Word Highlight Pill)</div></div></div>
+          <img class="gif-preview" src="styles/karaoke-pill/preview.karaoke-pill.gif" alt="karaoke-pill animated preview" loading="lazy" />
+          <details>
+            <summary>เปิดดูวิดีโอพร้อมเสียง (5.5 วิ)</summary>
+            <video controls loop preload="none" playsinline src="styles/karaoke-pill/shot_5s.karaoke-pill.mp4"></video>
+          </details>
+          <div class="meta">Font: <code>Anuphan</code> • Mode: <code>karaoke_pill</code></div>
+          <pre class="cmd"></pre>
+          <button class="copy-btn">Copy คำสั่งใช้งาน</button>
+        </div>
+        <div class="card" data-preset="wave-bounce" data-extra=" --emoji">
+          <div class="head"><span class="badge">03</span><div><h3>wave-bounce</h3><div class="sub">เด้งสลับสีไวรัล (Wave Bounce)</div></div></div>
+          <img class="gif-preview" src="styles/wave-bounce/preview.wave-bounce.gif" alt="wave-bounce animated preview" loading="lazy" />
+          <details>
+            <summary>เปิดดูวิดีโอพร้อมเสียง (5.5 วิ)</summary>
+            <video controls loop preload="none" playsinline src="styles/wave-bounce/shot_5s.wave-bounce.mp4"></video>
+          </details>
+          <div class="meta">Font: <code>Kanit</code> • Mode: <code>wave_bounce</code></div>
+          <pre class="cmd"></pre>
+          <button class="copy-btn">Copy คำสั่งใช้งาน</button>
+        </div>
+        <div class="card" data-preset="neon-glow" data-extra="">
+          <div class="head"><span class="badge">04</span><div><h3>neon-glow</h3><div class="sub">นีออนเรืองแสง (Neon Glow)</div></div></div>
+          <img class="gif-preview" src="styles/neon-glow/preview.neon-glow.gif" alt="neon-glow animated preview" loading="lazy" />
+          <details>
+            <summary>เปิดดูวิดีโอพร้อมเสียง (5.5 วิ)</summary>
+            <video controls loop preload="none" playsinline src="styles/neon-glow/shot_5s.neon-glow.mp4"></video>
+          </details>
+          <div class="meta">Font: <code>Kanit</code> • Mode: <code>neon_glow</code></div>
+          <pre class="cmd"></pre>
+          <button class="copy-btn">Copy คำสั่งใช้งาน</button>
+        </div>
+        <div class="card" data-preset="glitch-punch" data-extra="">
+          <div class="head"><span class="badge">05</span><div><h3>glitch-punch</h3><div class="sub">กลิตช์กระแทก (Glitch Scale-Punch)</div></div></div>
+          <img class="gif-preview" src="styles/glitch-punch/preview.glitch-punch.gif" alt="glitch-punch animated preview" loading="lazy" />
+          <details>
+            <summary>เปิดดูวิดีโอพร้อมเสียง (5.5 วิ)</summary>
+            <video controls loop preload="none" playsinline src="styles/glitch-punch/shot_5s.glitch-punch.mp4"></video>
+          </details>
+          <div class="meta">Font: <code>Chakra Petch</code> • Mode: <code>glitch_punch</code></div>
+          <pre class="cmd"></pre>
+          <button class="copy-btn">Copy คำสั่งใช้งาน</button>
+        </div>
+        <div class="card" data-preset="typewriter" data-extra="">
+          <div class="head"><span class="badge">06</span><div><h3>typewriter</h3><div class="sub">พิมพ์ดีดทีละคำ (Typewriter Reveal)</div></div></div>
+          <img class="gif-preview" src="styles/typewriter/preview.typewriter.gif" alt="typewriter animated preview" loading="lazy" />
+          <details>
+            <summary>เปิดดูวิดีโอพร้อมเสียง (5.5 วิ)</summary>
+            <video controls loop preload="none" playsinline src="styles/typewriter/shot_5s.typewriter.mp4"></video>
+          </details>
+          <div class="meta">Font: <code>Chakra Petch</code> • Mode: <code>typewriter</code></div>
+          <pre class="cmd"></pre>
+          <button class="copy-btn">Copy คำสั่งใช้งาน</button>
+        </div>
+        <div class="card" data-preset="slide-up" data-extra="">
+          <div class="head"><span class="badge">07</span><div><h3>slide-up</h3><div class="sub">เลื่อนขึ้นนุ่มนวล (Slide-Up Kinetic)</div></div></div>
+          <img class="gif-preview" src="styles/slide-up/preview.slide-up.gif" alt="slide-up animated preview" loading="lazy" />
+          <details>
+            <summary>เปิดดูวิดีโอพร้อมเสียง (5.5 วิ)</summary>
+            <video controls loop preload="none" playsinline src="styles/slide-up/shot_5s.slide-up.mp4"></video>
+          </details>
+          <div class="meta">Font: <code>Anuphan</code> • Mode: <code>slide_up</code></div>
+          <pre class="cmd"></pre>
+          <button class="copy-btn">Copy คำสั่งใช้งาน</button>
+        </div>
+        <div class="card" data-preset="keyword-emphasis" data-extra=" --emoji">
+          <div class="head"><span class="badge">08</span><div><h3>keyword-emphasis</h3><div class="sub">ซับเน้นคำสำคัญอัตโนมัติ (Keyword Emphasis)</div></div></div>
+          <img class="gif-preview" src="styles/keyword-emphasis/preview.keyword-emphasis.gif" alt="keyword-emphasis animated preview" loading="lazy" />
+          <details>
+            <summary>เปิดดูวิดีโอพร้อมเสียง (5.5 วิ)</summary>
+            <video controls loop preload="none" playsinline src="styles/keyword-emphasis/shot_5s.keyword-emphasis.mp4"></video>
+          </details>
+          <div class="meta">Font: <code>Anuphan</code> • Mode: <code>keyword_emphasis</code></div>
+          <pre class="cmd"></pre>
+          <button class="copy-btn">Copy คำสั่งใช้งาน</button>
+        </div>
+        <div class="card" data-preset="invisible-deed" data-extra=" --hook-sec 2.5 --hook-title &quot;โฉนดล่องหน EP.1-2&quot; --hook-anim bounce">
+          <div class="head"><span class="badge">09</span><div><h3>invisible-deed</h3><div class="sub">โฉนดล่องหน — Drama Pop-Word (Kanit Bold)</div></div></div>
+          <img class="gif-preview" src="styles/invisible-deed/preview.invisible-deed.gif" alt="invisible-deed animated preview" loading="lazy" />
+          <details>
+            <summary>เปิดดูวิดีโอพร้อมเสียง (5.5 วิ)</summary>
+            <video controls loop preload="none" playsinline src="styles/invisible-deed/shot_5s.invisible-deed.mp4"></video>
+          </details>
+          <div class="meta">Font: <code>Kanit</code> • Mode: <code>pop_word</code></div>
+          <pre class="cmd"></pre>
+          <button class="copy-btn">Copy คำสั่งใช้งาน</button>
+        </div>
+        <div class="card" data-preset="news-bar" data-extra="">
+          <div class="head"><span class="badge">10</span><div><h3>news-bar</h3><div class="sub">ซับข่าว / สารคดี (News Bar)</div></div></div>
+          <img class="gif-preview" src="styles/news-bar/preview.news-bar.gif" alt="news-bar animated preview" loading="lazy" />
+          <details>
+            <summary>เปิดดูวิดีโอพร้อมเสียง (5.5 วิ)</summary>
+            <video controls loop preload="none" playsinline src="styles/news-bar/shot_5s.news-bar.mp4"></video>
+          </details>
+          <div class="meta">Font: <code>Anuphan</code> • Mode: <code>line_box</code></div>
+          <pre class="cmd"></pre>
+          <button class="copy-btn">Copy คำสั่งใช้งาน</button>
+        </div>
+        <div class="card" data-preset="bilingual" data-extra="">
+          <div class="head"><span class="badge">11</span><div><h3>bilingual</h3><div class="sub">ซับสองภาษา ไทย-อังกฤษ (Bilingual)</div></div></div>
+          <img class="gif-preview" src="styles/bilingual/preview.bilingual.gif" alt="bilingual animated preview" loading="lazy" />
+          <details>
+            <summary>เปิดดูวิดีโอพร้อมเสียง (5.5 วิ)</summary>
+            <video controls loop preload="none" playsinline src="styles/bilingual/shot_5s.bilingual.mp4"></video>
+          </details>
+          <div class="meta">Font: <code>Anuphan</code> • Mode: <code>bilingual</code></div>
+          <pre class="cmd"></pre>
+          <button class="copy-btn">Copy คำสั่งใช้งาน</button>
+        </div>
+        <div class="card" data-preset="cinema-minimal" data-extra="">
+          <div class="head"><span class="badge">12</span><div><h3>cinema-minimal</h3><div class="sub">ซับมินิมอล / ภาพยนตร์ (Cinema Minimal)</div></div></div>
+          <img class="gif-preview" src="styles/cinema-minimal/preview.cinema-minimal.gif" alt="cinema-minimal animated preview" loading="lazy" />
+          <details>
+            <summary>เปิดดูวิดีโอพร้อมเสียง (5.5 วิ)</summary>
+            <video controls loop preload="none" playsinline src="styles/cinema-minimal/shot_5s.cinema-minimal.mp4"></video>
+          </details>
+          <div class="meta">Font: <code>Anuphan</code> • Mode: <code>minimal</code></div>
+          <pre class="cmd"></pre>
+          <button class="copy-btn">Copy คำสั่งใช้งาน</button>
+        </div>
+  </section>
+</div>
+<script>
+const CLI = String.raw`d:\Vproject\VidFac\skill\thaicue\scripts\thaicue.py`;
+function updateCmds() {
+  const sz = document.getElementById('selSize').value;
+  const pos = document.getElementById('selPos').value;
+  document.querySelectorAll('.card[data-preset]').forEach(card => {
+    const p = card.dataset.preset;
+    const ex = card.dataset.extra || '';
+    const cmd = `python "${CLI}" build clip.mp4 --preset ${p} --size ${sz} --position ${pos}${ex} --burn -o out_${p}`;
+    card.querySelector('pre.cmd').textContent = cmd;
+    card.querySelector('.copy-btn').onclick = () => {
+      navigator.clipboard.writeText(cmd);
+      const b = card.querySelector('.copy-btn');
+      b.textContent = 'Copied!';
+      setTimeout(() => b.textContent = 'Copy คำสั่งใช้งาน', 1200);
+    };
+  });
+}
+document.getElementById('selSize').addEventListener('change', updateCmds);
+document.getElementById('selPos').addEventListener('change', updateCmds);
+updateCmds();
+</script>
+</body>
+</html>

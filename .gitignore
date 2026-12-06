@@ -11,6 +11,8 @@ venv/
 thaicue_out/
 thaicue_batch_out/
 *.mp4
+!showcase/**/*.mp4
+!showcase/*.mp4
 *.mov
 *.mkv
 *.wav

@@ -16,6 +16,11 @@ Use this skill whenever the user wants to generate, style, wrap, QC, burn, or ex
    - ถ้าไม่มีสคริปต์และเป็นการถอดเสียงสดจากวิดีโอ/เสียง (`script_mode == "live_asr_no_script"`): **ห้ามสั่ง `--burn` ลง MP4 ทันทีในคำสั่งเดียว**
    - ต้องรัน `thaicue proofread <input>` (หรือ `build` แบบยังไม่ `--burn`) แล้วตรวจทานข้อความซับทุกประโยค + รายการ `spellcheck.suspect_oov` ให้เรียบร้อยก่อน แก้คำผิดทั้งหมดผ่าน `--project-dict` (`replacements.json` / `custom_words.txt`) หรือแก้ไฟล์ `.srt`/`.timing.json` ให้ถูกต้อง 100% แล้วจึงค่อยสั่ง `--burn` เรนเดอร์ MP4 จริง
 
+## Visual Showcase Gallery (เปิดดูตัวอย่าง 12 สไตล์ + 3 ขนาด + 3 ตำแหน่ง + Copy คำสั่ง)
+
+เปิดไฟล์แกลเลอรีในตัวสกิลได้ตลอดเวลาเพื่อดูตัวอย่าง GIF/MP4 พร้อมปุ่ม Copy คำสั่ง:
+- `d:\Vproject\VidFac\skill\thaicue\showcase\gallery_1shot.html`
+
 ## Quick Entrypoint
 
 Run the bundled CLI script directly (no external cloud required for local workflows):
