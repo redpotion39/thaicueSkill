@@ -1,0 +1,17 @@
+# Phrases that must stay together on the same line (never split across a line break)
+กดติดตาม
+กดไลก์
+กดแชร์
+กดเซฟ
+คอมเมนต์ไว้
+ลิงก์หน้าโปรไฟล์
+ฟรีทั้งหมด
+ไม่มีค่าใช้จ่าย
+ห้ามพลาด
+ดูให้จบ
+ใน 1 นาที
+ใน 30 วินาที
+AI Agent
+CapCut Desktop
+Google Antigravity
+Claude Code
