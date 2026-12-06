@@ -26,5 +26,17 @@
   "pop_scale": 100,
   "pop_ms": 0,
   "line_enter_scale": 100,
-  "speaker_palette": ["#FDE047", "#60A5FA", "#F472B6", "#34D399"]
+  "speaker_palette": [
+    "#FDE047",
+    "#60A5FA",
+    "#F472B6",
+    "#34D399",
+    "#FFE600",
+    "#38BDF8",
+    "#4ADE80",
+    "#FB7185",
+    "#FB923C",
+    "#C084FC"
+  ],
+  "speaker_label": "none"
 }

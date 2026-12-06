@@ -25,9 +25,21 @@
   "max_visual_chars_vertical": 16,
   "max_visual_chars_horizontal": 30,
   "max_cue_duration": 2.3,
-  "pause_gap": 0.30,
+  "pause_gap": 0.3,
   "pop_scale": 114,
   "pop_ms": 85,
   "line_enter_scale": 94,
-  "speaker_palette": ["#00F5FF", "#FF2E93", "#FFE600", "#7CFF6B"]
+  "speaker_palette": [
+    "#00F5FF",
+    "#FF2E93",
+    "#FFE600",
+    "#7CFF6B",
+    "#38BDF8",
+    "#4ADE80",
+    "#FB7185",
+    "#FB923C",
+    "#C084FC",
+    "#2DD4BF"
+  ],
+  "speaker_label": "none"
 }

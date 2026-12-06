@@ -104,6 +104,9 @@ def render_ass(
         f"{alignment},{margin_h},{margin_h},{sec_margin_v},1",
         f"Style: HookTitle,{font_name},{hook_title_size},{primary_c},{active_c},{hook_title_bg},{hook_title_bg},"
         f"-1,0,0,0,100,100,0,0,3,10.0,0.0,8,{margin_h},{margin_h},{hook_title_margin_v},1",
+        f"Style: SpeakerTag,{font_name},{max(22, int(round(font_size * 0.56)))},{primary_c},{active_c},{outline_c},{back_c},"
+        f"-1,0,0,0,100,100,0,0,1,{max(2.0, outline_w * 0.65):.1f},{max(1.0, shadow_d * 0.6):.1f},"
+        f"{alignment},{margin_h},{margin_h},{margin_v + int(round(font_size * 2.35))},1",
         "",
         "[Events]",
         "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
@@ -129,9 +132,24 @@ def render_ass(
         "pop_word", "karaoke_pill", "keyword_emphasis",
         "typewriter", "neon_glow", "slide_up", "glitch_punch", "wave_bounce",
     }
+    speaker_label_mode = str(preset.get("speaker_label", "show" if preset.get("show_speaker") else "none")).lower()
+    use_speaker_colors = speaker_label_mode != "off"
+    show_speaker = speaker_label_mode == "show" or bool(preset.get("show_speaker", False))
     for cue in cues:
         is_hook = hook_sec > 0.0 and cue.start < hook_sec
-        spk_hex = hook_color if is_hook else speaker_colors.get(cue.speaker or "", preset.get("active_color", "#FFE600"))
+        if is_hook:
+            spk_hex = hook_color
+        elif use_speaker_colors and cue.speaker:
+            spk_hex = speaker_colors.get(cue.speaker, preset.get("active_color", "#FFE600"))
+        else:
+            spk_hex = str(preset.get("active_color", "#FFE600"))
+        if show_speaker and cue.speaker:
+            spk_bgr = hex_to_ass_bgr(spk_hex)
+            spk_txt = escape_ass_text(cue.speaker)
+            events.append(
+                f"Dialogue: 2,{format_ass_time(cue.start)},{format_ass_time(cue.end)},SpeakerTag,"
+                f"{cue.speaker},0,0,0,,{{\\c{spk_bgr}\\fad(60,60)}}{spk_txt}"
+            )
         if mode in kinetic_modes:
             events.extend(_render_kinetic_cue(cue, preset, mode, spk_hex, width=width, height=height, margin_v=margin_v, alignment=alignment, layout=layout, is_hook=is_hook))
         else:

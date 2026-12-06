@@ -18,7 +18,7 @@
   "box_color": "#000000",
   "box_alpha": 0.0,
   "alignment": 2,
-  "margin_v_ratio": 0.20,
+  "margin_v_ratio": 0.2,
   "margin_h_ratio": 0.08,
   "max_lines": 2,
   "max_visual_chars_vertical": 18,
@@ -29,5 +29,17 @@
   "pop_ms": 75,
   "slide_px": 28,
   "slide_ms": 130,
-  "speaker_palette": ["#FDE047", "#38BDF8", "#FB7185", "#4ADE80"]
+  "speaker_palette": [
+    "#FDE047",
+    "#38BDF8",
+    "#FB7185",
+    "#4ADE80",
+    "#FFE600",
+    "#FB923C",
+    "#C084FC",
+    "#2DD4BF",
+    "#F43F5E",
+    "#A3E635"
+  ],
+  "speaker_label": "none"
 }

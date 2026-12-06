@@ -77,16 +77,38 @@ def _match_emoji_sfx(token: str, bundle: ThaiDictionaryBundle) -> tuple[str | No
     return None, None
 
 
+_MASTER_SPEAKER_PALETTE: list[str] = [
+    "#FFE600",  # Gold Yellow
+    "#38BDF8",  # Sky Cyan
+    "#4ADE80",  # Mint Green
+    "#FB7185",  # Rose Pink
+    "#FB923C",  # Warm Orange
+    "#C084FC",  # Violet Purple
+    "#2DD4BF",  # Teal
+    "#F43F5E",  # Crimson Red
+    "#A3E635",  # Lime
+    "#60A5FA",  # Bright Blue
+    "#E879F9",  # Fuchsia
+    "#FDBA74",  # Peach
+]
+
+
 def build_speaker_color_map(cues: list[CueEvent], palette: list[str]) -> dict[str, str]:
-    """Assign deterministic highlight colors to each distinct speaker."""
-    if not palette:
-        palette = ["#FFE600", "#00E5FF", "#FF6B9D", "#7CFF6B"]
+    """Assign strictly unique highlight colors (1 character = 1 unique color, never duplicated)."""
+    unique_palette: list[str] = []
+    seen_hex: set[str] = set()
+    for c in list(palette or []) + _MASTER_SPEAKER_PALETTE:
+        norm = c.strip().upper()
+        if norm and norm not in seen_hex:
+            seen_hex.add(norm)
+            unique_palette.append(norm)
+
     mapping: dict[str, str] = {}
     for cue in cues:
         spk = cue.speaker
         if spk and spk not in mapping:
-            mapping[spk] = palette[len(mapping) % len(palette)]
+            mapping[spk] = unique_palette[len(mapping) % len(unique_palette)]
         for w in cue.words:
             if w.speaker and w.speaker not in mapping:
-                mapping[w.speaker] = palette[len(mapping) % len(palette)]
+                mapping[w.speaker] = unique_palette[len(mapping) % len(unique_palette)]
     return mapping

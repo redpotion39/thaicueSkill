@@ -81,6 +81,11 @@ python "d:\Vproject\VidFac\skill\thaicue\scripts\thaicue.py" <subcommand> [optio
 - **ขนาดตัวอักษร 3 ระดับ (`--size`) & ตำแหน่งหลบ UI โซเชียล (`--position`):**
   - `--size`: `normal` (ปกติ 1.0×), `large` (ใหญ่ 1.22×), `xlarge` (พิเศษ 1.45× — ระบบปรับความยาวบรรทัดอัตโนมัติไม่ให้ล้นจอ)
   - `--position`: `lower-safe` (ค่าเริ่มต้น — ล่างเหนือแถบ UI ของ TikTok/Reels/Shorts ที่ 28%), `center` (กลางจอสไตล์ Hormozi), `upper-mid` (ค่อนบน 26%), `top` (บน 14%), `bottom` (ล่างสุด 12% สำหรับแนวนอน/ภาพยนตร์) หรือปรับละเอียดเพิ่มด้วย `--margin-v 0.32`
+- **แยกสีตัวละคร 1 คน 1 สี ห้ามซ้ำ (`--speaker-label` + `--episode-json`):**
+  - `--speaker-label none` *(ค่าเริ่มต้น)* — ขึ้นแค่ซับ แยกสี 1 ตัวละคร 1 สีไม่ซ้ำ (รองรับ 10–12 ตัวละคร)
+  - `--speaker-label show` — ขึ้นชื่อตัวละครสีเดียวกันด้านบนซับ + แยกสีตัวละคร (หรือใช้ `--show-speaker`)
+  - `--speaker-label off` — ปิดการแยกสีตัวละคร ใช้สีเดียวตามพรีเซ็ตทั้งคลิป
+  - อ่านเวลาพูดของแต่ละตัวละครจาก `episode.json` ของ `bstudio` อัตโนมัติ (หรือระบุ `--episode-json <path>`)
 - **Viral Hook 3s Intro (`--hook-sec 3.0 --hook-title "หัวข้อ" --hook-anim bounce`)**:
   - ขยายและเน้นสีซับช่วง Hook แรก + ขึ้นแถบหัวข้อด้านบนพร้อมแอนิเมชัน 6 แบบ (`pop-in`, `zoom`, `drop`, `glow`, `scale-punch`, `bounce`)
 - **Universal Export Formats (`--burn --capcut --vtt --remotion --txt`)**:

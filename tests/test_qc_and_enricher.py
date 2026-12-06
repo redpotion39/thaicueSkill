@@ -47,11 +47,15 @@ class TestQCAndEnricher(unittest.TestCase):
         self.assertLess(c1.end, c2.start)
 
     def test_speaker_color_map_distinct(self) -> None:
-        c1 = CueEvent(1, 0.0, 1.0, [[WordToken("เอ", 0.0, 1.0, speaker="Host")]], speaker="Host")
-        c2 = CueEvent(2, 1.1, 2.0, [[WordToken("บี", 1.1, 2.0, speaker="Guest")]], speaker="Guest")
-        cmap = build_speaker_color_map([c1, c2], ["#FFE600", "#00E5FF"])
-        self.assertEqual(cmap["Host"], "#FFE600")
-        self.assertEqual(cmap["Guest"], "#00E5FF")
+        names = ["ลูกค้า", "เจ๊หงส์", "ไอ้เบียร์", "นนท์", "ป้าน้อย", "คุณแพร", "ตัวละคร7"]
+        cues = [
+            CueEvent(i + 1, float(i), float(i) + 0.9, [[WordToken("คำ", float(i), float(i) + 0.9, speaker=n)]], speaker=n)
+            for i, n in enumerate(names)
+        ]
+        # Even if preset only passed 2 colors, build_speaker_color_map must assign 7 strictly unique colors
+        cmap = build_speaker_color_map(cues, ["#FFE600", "#38BDF8"])
+        self.assertEqual(len(cmap), 7)
+        self.assertEqual(len(set(cmap.values())), 7)
 
     def test_spellcheck_fixes_script_typos_and_flags_oov(self) -> None:
         bundle = load_dictionary()

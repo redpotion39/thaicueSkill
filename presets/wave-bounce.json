@@ -28,6 +28,23 @@
   "pop_scale": 120,
   "pop_ms": 90,
   "line_enter_scale": 90,
-  "wave_palette": ["#FFE600", "#00FF9D", "#38BDF8", "#FF6B9D"],
-  "speaker_palette": ["#FFE600", "#38BDF8", "#FF6B9D", "#00FF9D"]
+  "wave_palette": [
+    "#FFE600",
+    "#00FF9D",
+    "#38BDF8",
+    "#FF6B9D"
+  ],
+  "speaker_palette": [
+    "#FFE600",
+    "#38BDF8",
+    "#FF6B9D",
+    "#00FF9D",
+    "#4ADE80",
+    "#FB7185",
+    "#FB923C",
+    "#C084FC",
+    "#2DD4BF",
+    "#F43F5E"
+  ],
+  "speaker_label": "none"
 }

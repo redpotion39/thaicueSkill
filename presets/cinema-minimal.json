@@ -28,5 +28,17 @@
   "line_enter_scale": 100,
   "fade_in_ms": 120,
   "fade_out_ms": 120,
-  "speaker_palette": ["#F9FAFB", "#BAE6FD", "#FBCFE8", "#BBF7D0"]
+  "speaker_palette": [
+    "#F9FAFB",
+    "#BAE6FD",
+    "#FBCFE8",
+    "#BBF7D0",
+    "#FFE600",
+    "#38BDF8",
+    "#4ADE80",
+    "#FB7185",
+    "#FB923C",
+    "#C084FC"
+  ],
+  "speaker_label": "none"
 }

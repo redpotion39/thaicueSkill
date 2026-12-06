@@ -12,6 +12,7 @@ from thaicue.ass_renderer import render_ass
 from thaicue.dictionary import load_dictionary
 from thaicue.editor import generate_transcript_editor_html
 from thaicue.enricher import enrich_cues
+from thaicue.episode_sync import assign_speakers_from_episode, auto_discover_episode_json
 from thaicue.exporters import (
     export_capcut_draft,
     export_remotion_captions,
@@ -150,6 +151,11 @@ def _build_single(args: argparse.Namespace, input_path: Path, out_dir: Path) -> 
         preset_overrides["hook_title"] = args.hook_title
     if getattr(args, "hook_anim", None):
         preset_overrides["hook_anim"] = args.hook_anim
+    if getattr(args, "speaker_label", None):
+        preset_overrides["speaker_label"] = args.speaker_label
+    if getattr(args, "show_speaker", False):
+        preset_overrides["speaker_label"] = "show"
+        preset_overrides["show_speaker"] = True
 
     preset = load_preset(args.preset, overrides=preset_overrides)
     layout = resolve_layout(preset, width=width, height=height)
@@ -179,6 +185,9 @@ def _build_single(args: argparse.Namespace, input_path: Path, out_dir: Path) -> 
     )
 
     fixes = fix_timing(cues) if not args.no_fix_timing else 0
+    ep_json = Path(args.episode_json) if getattr(args, "episode_json", None) else auto_discover_episode_json(input_path)
+    if ep_json and ep_json.is_file() and preset.get("speaker_label", "none") != "off":
+        assign_speakers_from_episode(cues, ep_json)
     script_text = script_path.read_text(encoding="utf-8") if (script_path and script_path.is_file()) else None
     spell_report = SpellcheckReport()
     for cue in cues:
@@ -398,6 +407,9 @@ def _add_common_build_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--preset", default="pop-word", help="Built-in preset name or path to custom preset JSON")
     p.add_argument("--video", default=None, help="Optional video file to probe/burn when input is SRT/JSON")
     p.add_argument("--script", default=None, help="Optional exact Thai script .txt for script-guided alignment")
+    p.add_argument("--episode-json", default=None, help="Optional bstudio episode.json for automatic per-character speaker coloring")
+    p.add_argument("--speaker-label", default="none", choices=["none", "show", "off"], help="Character mode: none (ขึ้นแค่ซับแยกสี 1 คน 1 สี), show (ขึ้นชื่อตัวละคร+แยกสี), off (ใช้สีเดียวตามพรีเซ็ต)")
+    p.add_argument("--show-speaker", action="store_true", help="Alias for --speaker-label show")
     p.add_argument("--no-auto-script", action="store_true", help="Disable Rule 1 auto-detection of nearby script.txt / voicestudio_script.txt")
     p.add_argument("--engine", default="auto", choices=["auto", "openthai", "bdub", "faster-whisper", "openai"])
     p.add_argument("--model", default="auto", help="Whisper model name or 'auto'")

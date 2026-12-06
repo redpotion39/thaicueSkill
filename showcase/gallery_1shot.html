@@ -52,6 +52,13 @@
           <option value="bottom">bottom (ล่างสุดแนวนอน)</option>
         </select>
       </label>
+      <label>ตัวละคร:
+        <select id="selSpk">
+          <option value="none" selected>none (ขึ้นแค่ซับ แยกสี 1 คน 1 สี)</option>
+          <option value="show">show (ขึ้นชื่อตัวละคร + แยกสี)</option>
+          <option value="off">off (สีเดียวตามพรีเซ็ต)</option>
+        </select>
+      </label>
     </div>
   </header>
 
@@ -217,10 +224,11 @@ const CLI = String.raw`d:\Vproject\VidFac\skill\thaicue\scripts\thaicue.py`;
 function updateCmds() {
   const sz = document.getElementById('selSize').value;
   const pos = document.getElementById('selPos').value;
+  const spk = document.getElementById('selSpk').value;
   document.querySelectorAll('.card[data-preset]').forEach(card => {
     const p = card.dataset.preset;
     const ex = card.dataset.extra || '';
-    const cmd = `python "${CLI}" build clip.mp4 --preset ${p} --size ${sz} --position ${pos}${ex} --burn -o out_${p}`;
+    const cmd = `python "${CLI}" build clip.mp4 --preset ${p} --size ${sz} --position ${pos} --speaker-label ${spk}${ex} --burn -o out_${p}`;
     card.querySelector('pre.cmd').textContent = cmd;
     card.querySelector('.copy-btn').onclick = () => {
       navigator.clipboard.writeText(cmd);
@@ -232,6 +240,7 @@ function updateCmds() {
 }
 document.getElementById('selSize').addEventListener('change', updateCmds);
 document.getElementById('selPos').addEventListener('change', updateCmds);
+document.getElementById('selSpk').addEventListener('change', updateCmds);
 updateCmds();
 </script>
 </body>

@@ -348,11 +348,11 @@ def align_words_to_script(
             continue
         spk, body = extract_speaker(line)
         parts = [p.strip() for p in body.split("/") if p.strip()]
-        if len(parts) > 1:
-            for p in parts:
-                script_clauses.append((spk, p))
-        elif body:
-            script_clauses.append((spk, body))
+        for part in (parts or ([body] if body else [])):
+            # Also split long single clauses on spaces so mid-sentence pauses still align accurately
+            sub_parts = [s.strip() for s in part.split(" ") if s.strip()] if len(part) > 22 and " " in part else [part]
+            for sp in sub_parts:
+                script_clauses.append((spk, sp))
 
     if not script_clauses and not cleaned_lines:
         return refine_word_timings(asr_words, bundle)
